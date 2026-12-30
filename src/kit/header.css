@@ -1,0 +1,55 @@
+/* Shared header and menu (PLAYBOOK 5.13). Shrunken has no tabs, so only the bar and the Menu card are used. */
+:root { --kit-g1: #970c64; --kit-g2: #5c0a3f; --kit-bar-btn-ink: #000; --kit-menu-bg: #fff; --kit-menu-ink: #0b0c0c; --kit-menu-line: #d6d6d6;
+  --kit-display: 'Source Serif 4', Georgia, serif; --kit-fw-semibold: 600; --kit-logo-bg: #fff; }
+.kit-sr-only { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.kit-nav-icon { width:1.25em; height:1.25em; flex:none; fill:currentColor; }
+.kit-bar { position:sticky; top:0; z-index:20; background:linear-gradient(90deg, var(--kit-g1), var(--kit-g2)); color:#fff; }
+.kit-bar-wrap { position:relative; max-width:var(--kit-page-max, 1100px); margin:0 auto; }
+.kit-bar-in { min-height:64px; padding:8px var(--kit-gutter, 16px); display:flex; align-items:center; gap:16px; }
+.kit-brand { display:flex; align-items:center; gap:10px; min-height:44px; margin-right:auto; color:#fff; text-decoration:none; font-family:var(--kit-display); font-size:1.125rem; font-weight:var(--kit-fw-semibold); line-height:1.2; }
+.kit-brand img { width:36px; height:36px; border-radius:50%; object-fit:contain; background:var(--kit-logo-bg, transparent); }
+.kit-top-links { display:none; list-style:none; margin:0; padding:0; gap:4px; }
+.kit-top-links a { display:flex; align-items:center; gap:6px; min-height:44px; padding:0 10px; border-radius:999px; color:#fff; text-decoration:none; font-size:1rem; }
+.kit-top-links a:hover span, .kit-menu a:hover span, .kit-menu button:hover span { text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:.3em; }
+.kit-top-links a[aria-current] { background:#fff; color:var(--kit-bar-btn-ink); }
+.kit-top-links a[aria-current] span { text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:.3em; }
+.kit-menu-btn { display:flex; align-items:center; gap:8px; min-height:44px; padding:0 16px; border:2px solid #fff; border-radius:999px; background:#fff; color:var(--kit-bar-btn-ink); font:inherit; font-size:1rem; font-weight:var(--kit-fw-semibold); cursor:pointer; }
+.kit-menu-btn:hover { box-shadow:0 4px 12px rgba(0,0,0,.25); }
+.kit-menu { position:absolute; right:16px; top:64px; width:min(20rem, calc(100vw - 32px)); padding:8px 0; border-radius:12px; background:var(--kit-menu-bg); color:var(--kit-menu-ink); box-shadow:0 8px 28px rgba(0,0,0,.28); }
+.kit-menu[hidden] { display:none; }
+.kit-menu ul { list-style:none; margin:0; padding:0; }
+.kit-menu a, .kit-menu button { display:flex; align-items:center; gap:12px; width:100%; min-height:48px; padding:0 20px; border:0; background:none; color:inherit; font:inherit; font-size:1.125rem; text-align:left; text-decoration:none; cursor:pointer; }
+.kit-menu a[aria-current] span { text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:.3em; }
+.kit-menu hr { margin:8px 0; border:0; border-top:1px solid var(--kit-menu-line); }
+.kit-narrow-only { display:none; }
+.kit-tabs { position:fixed; left:0; right:0; bottom:0; z-index:20; padding-bottom:env(safe-area-inset-bottom); background:linear-gradient(90deg, var(--kit-g1), var(--kit-g2)); color:#fff; }
+.kit-tabs ul { display:flex; list-style:none; margin:0 auto; padding:4px; max-width:600px; }
+.kit-tabs li { flex:1 1 auto; min-width:0; }
+.kit-tabs a { letter-spacing:0; padding:0 4px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; min-height:60px; border-radius:12px; color:#fff; text-decoration:none; font-size:1rem; line-height:1.2; }
+.kit-tabs a .kit-nav-icon { width:26px; height:26px; }
+.kit-tabs a[aria-current] { background:rgba(0,0,0,.3); }
+.kit-tabs a[aria-current] span { text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:.25em; }
+/* Apps with tabs add this class to body so content clears the fixed bar. */
+.kit-has-tabs main { padding-bottom:96px; }
+@media (min-width:768px) {
+  .kit-top-links { display:flex; }
+  .kit-tabs { display:none; }
+  .kit-has-tabs main { padding-bottom:24px; }
+}
+@media (max-width:359px) {
+  .kit-tabs { display:none; }
+  .kit-has-tabs main { padding-bottom:24px; }
+  .kit-narrow-only { display:block; }
+  .kit-brand { font-size:1rem; }
+}
+@media (min-width:768px) { .kit-narrow-only { display:none; } }
+
+.kit-bar, .kit-menu { font-family: Lexend, Arial, sans-serif; }
+.kit-brand { font-family: var(--kit-display); }
+/* Header and menu links: no body-link underline line (the app draws links with a background line) */
+.kit-bar a, .kit-menu a, .kit-tabs a { background-image: none; padding-bottom: 0; }
+.kit-bar a { padding-bottom: 0; }
+
+/* Tea link at the foot of the Menu card (web only) */
+.kit-menu-tip { margin:8px 16px 4px; padding-top:8px; border-top:1px solid var(--kit-menu-line); }
+.kit-menu .kit-menu-tip a { justify-content:center; gap:8px; min-height:44px; width:100%; padding:4px 12px; border:2px solid #006179; border-radius:999px; font-size:1rem; font-weight:var(--kit-fw-semibold); text-align:center; }

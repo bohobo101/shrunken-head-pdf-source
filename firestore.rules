@@ -1,0 +1,25 @@
+rules_version = '2';
+
+// Feedback is create-only: a signed-in person can add an entry for themselves,
+// and nobody can read, change or delete entries from the app.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /feedback/{entry} {
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['kind', 'message', 'images', 'uid', 'email', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.kind in ['fix', 'nice']
+        && request.resource.data.message is string
+        && request.resource.data.message.size() > 0
+        && request.resource.data.message.size() <= 2000
+        && request.resource.data.images is list
+        && request.resource.data.images.size() <= 3
+        && (request.resource.data.email == null || request.resource.data.email is string)
+        && request.resource.data.createdAt == request.time;
+      allow read, update, delete: if false;
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

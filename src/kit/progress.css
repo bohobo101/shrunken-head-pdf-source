@@ -1,0 +1,40 @@
+/* Progress and Done (PLAYBOOK section 22), in the app's own colours. */
+.kit-progress {
+  display: flex; flex-direction: column; gap: 8px; align-items: flex-start;
+  padding: 16px; margin: 0 0 24px;
+  border: 2px dashed var(--text); border-radius: var(--radius);
+  background: var(--bg); color: var(--text);
+}
+.kit-progress p { margin: 0 0 8px; }
+.kit-paws { flex-basis: 100%; display: flex; justify-content: space-around; align-items: center; height: 48px; color: var(--text); }
+.kit-paws .kit-paw { opacity: 0; animation: kit-paw 5.6s ease-in-out infinite; }
+.kit-paws .kit-paw { transform: translateY(-8px) rotate(90deg); }
+.kit-paws .kit-paw:nth-child(even) { transform: translateY(8px) rotate(90deg); }
+.kit-paws .kit-paw:nth-child(2) { animation-delay: .7s; }
+.kit-paws .kit-paw:nth-child(3) { animation-delay: 1.4s; }
+.kit-paws .kit-paw:nth-child(4) { animation-delay: 2.1s; }
+.kit-paws .kit-paw:nth-child(5) { animation-delay: 2.8s; }
+.kit-paws .kit-paw:nth-child(6) { animation-delay: 3.5s; }
+.kit-paws .kit-paw:nth-child(7) { animation-delay: 4.2s; }
+@keyframes kit-paw { 0% { opacity: 0; } 12%, 70% { opacity: 1; } 90%, 100% { opacity: 0; } }
+.kit-path { width: min(320px, 100%); height: auto; overflow: visible; }
+.kit-path-track, .kit-path-fill { fill: none; stroke-linecap: round; stroke-width: 8; }
+.kit-path-track { stroke: var(--border); stroke-dasharray: 1 12; stroke-width: 4; }
+.kit-path-fill { stroke: var(--primary); transition: stroke-dasharray .3s linear; }
+.kit-path .kit-paw { color: var(--text); fill: var(--text); animation: none; opacity: 1; transition: opacity .4s; }
+.kit-path .kit-paw[data-on="false"] { opacity: 0 !important; }
+.kit-progress-num { margin-inline-start: 8px; font-variant-numeric: tabular-nums; }
+/* Reduced motion: the app's global rule stops the animation, so the paw prints all show, still. */
+@media (prefers-reduced-motion: reduce) { .kit-paw { opacity: 1; } }
+
+/* Done card with the little black-and-white cat. The words carry the meaning, the cat is decoration. */
+.kit-done {
+  display: flex; gap: 12px; align-items: center;
+  padding: 16px; margin: 0;
+  border: 2px double #0b5d0b; border-left-width: 8px; border-radius: var(--radius);
+  background: #e6f4e6; color: #0b3d0b;
+}
+.kit-done p { margin: 0; max-width: 70ch; }
+.kit-cat { flex: none; }
+.kit-cat-eye { transform-box: fill-box; transform-origin: center; animation: kit-blink 4s ease-in-out infinite; }
+@keyframes kit-blink { 0%, 90%, 100% { transform: scaleY(1); } 94% { transform: scaleY(.1); } }

@@ -1,0 +1,4 @@
+/* Fading long text with Show more and Show less (PLAYBOOK section 19). The words carry the meaning, the fade is a hint. */
+.kit-readmore-body { line-height: 1.5; overflow: hidden; position: relative; }
+.kit-readmore-clamped::after { content: ""; position: absolute; inset: auto 0 0 0; height: 3em; background: linear-gradient(to bottom, transparent, var(--bg)); pointer-events: none; }
+.kit-readmore-btn { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; color: var(--primary); }

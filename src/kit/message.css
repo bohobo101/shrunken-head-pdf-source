@@ -1,0 +1,13 @@
+/* Failure messages (PLAYBOOK section 21). Uses the app's own colours. */
+.kit-message {
+  display: flex; gap: 12px; align-items: flex-start;
+  padding: 16px; margin: 0 0 24px;
+  border: 2px solid var(--error-text); border-left-width: 8px; border-style: solid;
+  border-radius: var(--radius);
+  background: var(--error-bg); color: var(--error-text);
+}
+.kit-message p { margin: 0; max-width: 70ch; }
+.kit-message-icon { flex: none; }
+.kit-face { display: block; flex: none; border-radius: 12px; }
+.kit-message.in-table { margin: 0; }
+.saved-failed { margin: 1rem 0; }

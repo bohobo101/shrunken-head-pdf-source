@@ -1,0 +1,35 @@
+{
+  "name": "shrunken-head-pdf",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build && node scripts/stamp-sw.mjs",
+    "lint": "oxlint",
+    "typecheck": "tsc -b",
+    "test": "npm run lint && npm run typecheck",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource/lexend": "^5.3.1",
+    "@fontsource/source-serif-4": "^5.3.2",
+    "@okathira/ghostpdl-wasm": "^1.1.0",
+    "firebase": "^13.4.0",
+    "pdfjs-dist": "^6.5.438",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/emscripten": "^1.41.6",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "oxlint": "^1.94.0",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.0"
+  },
+  "license": "AGPL-3.0-only",
+  "description": "Compress PDFs in your browser"
+}

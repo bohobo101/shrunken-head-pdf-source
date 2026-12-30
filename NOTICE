@@ -1,0 +1,21 @@
+Shrunken Head PDF
+Licensed under the GNU Affero General Public License v3.0 (see LICENSE).
+Source code: https://github.com/bohobo101/shrunken-head-pdf-source
+
+This product includes third-party software:
+
+Ghostscript (GhostPDL) 10.06.0, via @okathira/ghostpdl-wasm
+  Copyright (C) 2025 Artifex Software, Inc. All rights reserved.
+  Licensed under the GNU Affero General Public License v3.0.
+  Source: https://github.com/ArtifexSoftware/ghostpdl
+  WebAssembly build: https://github.com/okathira/ghostpdl-wasm
+
+pdf.js (pdfjs-dist), Copyright Mozilla Foundation
+  Licensed under the Apache License, Version 2.0.
+  Source: https://github.com/mozilla/pdf.js
+
+React, Copyright Meta Platforms, Inc. and affiliates. MIT License.
+
+Fluent Emoji (frowning face), Copyright (c) Microsoft Corporation. MIT License.
+  Licence text: src/kit/fluent-emoji/LICENSE.txt
+  Source: https://github.com/microsoft/fluentui-emoji
