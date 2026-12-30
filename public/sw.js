@@ -1,13 +1,13 @@
 // Service worker. VERSION is stamped at build time (scripts/stamp-sw.mjs), never typed by hand.
 // Caches the app shell and built assets so the app works offline.
-// Never reloads on its own: the new version waits until the person taps 'Update now' (never mid-lesson).
+// It never takes over in the middle of a visit: the page asks it to (PLAYBOOK section 7.4).
 const VERSION = 'shrunken-__BUILD_VERSION__';
 const CACHE = `app-${VERSION}`;
 const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icon-192.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)));
-  // No skipWaiting here: the page shows 'Update now' and asks first.
+  // No skipWaiting here: a new version waits until the page asks for it.
 });
 
 self.addEventListener('message', (e) => {
@@ -28,9 +28,9 @@ self.addEventListener('fetch', (e) => {
   if (request.method !== 'GET' || url.origin !== location.origin) return;
   // Never cache Firebase's own auth pages, or sign-in breaks.
   if (url.pathname.startsWith('/__/')) return;
-  // Pages: network first so updates arrive, cache as the offline fallback.
+  // Pages: network first (bypassing the HTTP cache) so updates arrive, saved shell as the offline fallback.
   if (request.mode === 'navigate') {
-    e.respondWith(fetch(request).catch(() => caches.match('/index.html')));
+    e.respondWith(fetch(request, { cache: 'no-cache' }).catch(() => caches.match('/index.html')));
     return;
   }
   // Assets: cache first, then save anything new.

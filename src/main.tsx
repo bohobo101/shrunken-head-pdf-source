@@ -7,14 +7,16 @@ import '@fontsource/source-serif-4/latin-400.css'
 import '@fontsource/source-serif-4/latin-600.css'
 import '@fontsource/source-serif-4/latin-700.css'
 import './index.css'
+import './kit-shared/components/kofi.css'
 import App from './App.tsx'
-import { startActiveTimer } from './usage'
+import { startActiveTimer, tipSpotFromPath } from './kit-shared/lib/kofi'
+import { migrateKofi } from './usage'
 import { registerServiceWorker } from './kit/pwa'
 import { NotFound } from './components/NotFound'
-import { TipRedirect } from './components/TipRedirect'
-import { tipSpotFromPath } from './config'
+import TipRedirect from './kit-shared/components/TipRedirect'
 
-startActiveTimer() // counts active use for the Ko-fi card (usage.ts)
+migrateKofi() // moves this app's older tip record into the shared one, once
+startActiveTimer() // counts active use for the Ko-fi card (kit-shared/lib/kofi.ts)
 registerServiceWorker() // offline support and the 'Update now' banner (PLAYBOOK section 9)
 
 const tipSpot = tipSpotFromPath(location.pathname)

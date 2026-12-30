@@ -152,7 +152,7 @@ export function SignInForm({ onError }: { onError: (e: unknown) => void }) {
 
         <div className={`field${errors.password ? ' has-error' : ''}`}>
           <label htmlFor={`${id}-password`}>Password</label>
-          <p id={`${id}-password-hint`} className="field-hint">Must be at least {MIN_PASSWORD} characters to create an account.</p>
+          {mode === 'create' && <p id={`${id}-password-hint`} className="field-hint">Must be at least {MIN_PASSWORD} characters to create an account.</p>}
           <div className="password-row">
             <input
               ref={passwordRef}
@@ -164,7 +164,7 @@ export function SignInForm({ onError }: { onError: (e: unknown) => void }) {
               spellCheck={false}
               value={password}
               aria-invalid={errors.password ? 'true' : undefined}
-              aria-describedby={errors.password ? `${id}-password-hint ${id}-password-error` : `${id}-password-hint`}
+              aria-describedby={[mode === 'create' ? `${id}-password-hint` : '', errors.password ? `${id}-password-error` : ''].filter(Boolean).join(' ') || undefined}
               onChange={(e) => setPassword(e.target.value)}
             />
             <button type="button" className="eye-toggle" aria-pressed={!showPassword} onClick={() => setShowPassword(!showPassword)}>
@@ -175,7 +175,7 @@ export function SignInForm({ onError }: { onError: (e: unknown) => void }) {
                   <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z" />
                 )}
               </svg>
-              <span>Hide password</span>
+              <span>{showPassword ? 'Hide' : 'Show'}</span>
             </button>
           </div>
           {errors.password && <p id={`${id}-password-error`} className="field-error">{errors.password}</p>}

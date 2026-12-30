@@ -1,4 +1,4 @@
-/** Service worker registration, the 'Update now' flow and the install prompt (PLAYBOOK section 9). Copied from add-pwa-kit. */
+/** Service worker registration, the 'Update now' flow and the install prompt (PLAYBOOK section 7.4). Copied from add-pwa-kit. */
 type Listener = () => void;
 let waiting: ServiceWorker | null = null;
 let installEvent: (Event & { prompt: () => Promise<void> }) | null = null;
@@ -20,11 +20,16 @@ export function registerServiceWorker(url = '/sw.js'): void {
         if (w.state === 'installed' && navigator.serviceWorker.controller) { waiting = w; notify(); }
       });
     };
-    if (reg.waiting && navigator.serviceWorker.controller) { waiting = reg.waiting; notify(); }
+    // A version left waiting from an earlier visit is applied now, at the start of a visit, where nothing is in progress.
+    if (reg.waiting && navigator.serviceWorker.controller) { waiting = reg.waiting; notify(); applyUpdate(); }
     reg.addEventListener('updatefound', () => check(reg.installing));
   }).catch(() => { /* offline support is a bonus; the app still works */ });
   let reloaded = false;
   navigator.serviceWorker.addEventListener('controllerchange', () => { if (!reloaded) { reloaded = true; location.reload(); } });
+  // Ask for every fresh check when the app comes back to the front (PLAYBOOK 7.4).
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') void navigator.serviceWorker.getRegistration().then((r) => r?.update());
+  });
 }
 
 export function applyUpdate(): void { waiting?.postMessage('SKIP_WAITING'); }

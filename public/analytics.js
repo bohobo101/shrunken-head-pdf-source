@@ -6,6 +6,9 @@
   var self = document.currentScript;
   var token = self && self.getAttribute('data-token');
   if (!token) return;
+  // Load the beacon once only, even if this file runs again or another beacon is already on the page.
+  if (window.__cfBeaconLoaded || document.querySelector('script[src*="cloudflareinsights.com/beacon"]')) return;
+  window.__cfBeaconLoaded = true;
   var s = document.createElement('script');
   s.defer = true;
   s.src = 'https://static.cloudflareinsights.com/beacon.min.js';

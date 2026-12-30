@@ -14,9 +14,11 @@ import { Footer } from './components/Footer'
 import { ApplyAllBar } from './components/ApplyAllBar'
 import { ConfirmClear } from './components/ConfirmClear'
 import { Logo } from './components/Logo'
-import { APP_NAME, tipUrl } from './config'
-import { markClicked, recordSave, shouldAsk } from './usage'
-import { SupportCard } from './components/SupportCard'
+import { APP_NAME } from './config'
+import { recordSave } from './usage'
+import SupportCard from './kit-shared/components/SupportCard'
+import TipPill from './kit-shared/components/TipPill'
+import { recordClick, tipPath } from './kit-shared/lib/kofi'
 import { canChooseFolder, download, saveToFolder, type SaveWhere } from './save'
 import { SaveDialog } from './components/SaveDialog'
 import { AskAgain } from './components/AskAgain'
@@ -102,8 +104,8 @@ export default function App() {
   // The green "Saved" message
   const [savedNote, setSavedNote] = useState<string[] | null>(null)
   const [localBusy, setLocalBusy] = useState(false)
-  // Ko-fi card on the success screen only (rules in usage.ts)
-  const [askTip, setAskTip] = useState(false)
+  // Saves so far, for the Ko-fi card on the success screen (rules in kit-shared/lib/kofi.ts)
+  const [saves, setSaves] = useState(0)
   const saveBusy = driveBusy || localBusy || !!saving || !!askAgain
 
   function markSaved(list: FileEntry[]) {
@@ -167,8 +169,7 @@ export default function App() {
     if (parts.some((p) => p.startsWith('Done!'))) {
       const sum = totals(list)
       const saved = sum.original - sum.after
-      const u = recordSave(list.length, saved)
-      setAskTip(shouldAsk(u))
+      setSaves(recordSave(list.length, saved).uses)
     }
     if (parts.length) {
       setNotice(null)
@@ -518,7 +519,7 @@ export default function App() {
         <a className="skip-link" href="#main">
           Skip to main content
         </a>
-        <AppHeader appName={APP_NAME} logoSrc="/favicon.svg" menuItems={menuItems} tip={{ href: tipUrl('menu'), onClick: markClicked }} />
+        <AppHeader appName={APP_NAME} logoSrc="/icon-maskable-512.png" menuItems={menuItems} tip={{ href: tipPath('menu'), onClick: () => recordClick() }} />
         <div className="app">
           <main id="main" tabIndex={-1}>
             <p><a href="#">Back to {APP_NAME}</a></p>
@@ -536,7 +537,7 @@ export default function App() {
       <a className="skip-link" href="#main">
         Skip to main content
       </a>
-      <AppHeader appName={APP_NAME} logoSrc="/favicon.svg" menuItems={menuItems} tip={{ href: tipUrl('menu'), onClick: markClicked }} />
+      <AppHeader appName={APP_NAME} logoSrc="/icon-maskable-512.png" menuItems={menuItems} tip={{ href: tipPath('menu'), onClick: () => recordClick() }} />
     <div className="app">
       <section className="header" aria-label="About this app">
         <Logo />
@@ -545,14 +546,7 @@ export default function App() {
           <p className="tagline">
             Make your PDFs smaller. They’re compressed on your own device, so we never see your files.
           </p>
-          <div className="header-tip-row">
-                <a className="header-tip" href={tipUrl('pill')} target="_blank" rel="noopener" onClick={markClicked}>
-          <span aria-hidden="true">☕</span>
-          <span className="header-tip-full">Free with no ads, in this economy!? </span>
-          <span>Treat Becks to a cup of tea</span>
-          <span aria-hidden="true">↗</span><span className="visually-hidden"> (opens in a new tab)</span>
-        </a>
-          </div>
+          <TipPill />
         </div>
       </section>
 
@@ -652,14 +646,11 @@ export default function App() {
             {savedNote.filter((p) => !p.startsWith('Done!')).map((p) => (
               <p key={p}>{p}</p>
             ))}
-            {askTip && <SupportCard onDone={() => setAskTip(false)} />}
+            <SupportCard actionsDone={saves} photoSrc="/images/bex-avatar.jpg" className="tip-card" />
             <button
               type="button"
               className="secondary"
-              onClick={() => {
-                setSavedNote(null)
-                setAskTip(false)
-              }}
+              onClick={() => setSavedNote(null)}
             >
               Close this message
             </button>

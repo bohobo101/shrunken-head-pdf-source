@@ -49,7 +49,7 @@ export function GoogleBar({ driveEnabled, account, busy, openWithCount, fromDriv
         </>
       ) : (
         <>
-          <p>You can compress PDFs without signing in. Sign in to {driveEnabled ? 'use Google Drive™ or ' : ''}send feedback.</p>
+          <p>You can compress PDFs without signing in. {driveEnabled ? 'Sign in to your Google Drive™ to compress files stored in there. ' : ''}Sign in to send feedback.</p>
           <SignInForm onError={onError} />
         </>
       )}

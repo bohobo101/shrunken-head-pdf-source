@@ -1,97 +1,60 @@
-// Ko-fi support rules (kit PLAYBOOK section 5.10). Everything stays in this browser (localStorage). Nothing is sent anywhere.
-// The card shows after the 3rd successful save OR 15 minutes of active use in total (whichever comes first), only on the
-// success screen, once per visit, at least 14 days apart, at most 5 times, never for 60 days after a Ko-fi click,
-// and never again after "I've already donated".
+import { emptyState } from './kit-shared/lib/kofi'
+
+// Counts successful saves. Everything stays in this browser (localStorage). Nothing is sent anywhere.
+// The Ko-fi rules and their record live in kit-shared/lib/kofi.ts (kit PLAYBOOK 5.10).
 const KEY = 'shp-usage'
-const SESSION_KEY = 'shp-kofi-shown-this-visit'
-const DAY = 24 * 60 * 60 * 1000
-const MAX_SHOWS = 5
+const KOFI_KEY = 'kit:kofi'
 
 export interface Usage {
   uses: number // successful saves
   files: number
   bytesSaved: number
-  shows: number
-  lastShownAt: number // ms, 0 if never
-  lastClickAt: number // ms, 0 if never
-  donated: boolean
-  activeMs: number // total time the page has been visible and in use
 }
 
-const EMPTY: Usage = { uses: 0, files: 0, bytesSaved: 0, shows: 0, lastShownAt: 0, lastClickAt: 0, donated: false, activeMs: 0 }
+const num = (v: unknown) => Number(v) || 0
+const pick = (o: Record<string, unknown>): Usage => ({ uses: num(o.uses), files: num(o.files), bytesSaved: num(o.bytesSaved) })
 
-export function getUsage(): Usage {
+function read(): Record<string, unknown> {
   try {
-    const saved = JSON.parse(localStorage.getItem(KEY) ?? '{}')
-    // Older versions stored askedAt and tippedUntil. Carry the history over.
-    if (saved.askedAt && !saved.lastShownAt) saved.lastShownAt = saved.askedAt
-    if ((saved.tipped || saved.tippedUntil) && saved.donated === undefined) saved.donated = true
-    return { ...EMPTY, ...saved }
+    return JSON.parse(localStorage.getItem(KEY) ?? '{}') ?? {}
   } catch {
-    return { ...EMPTY }
-  }
-}
-
-function setUsage(u: Usage) {
-  try {
-    localStorage.setItem(KEY, JSON.stringify(u))
-  } catch {
-    // Storage may be blocked. The app still works without the counter.
+    return {}
   }
 }
 
 export function recordSave(files: number, bytesSaved: number): Usage {
-  const u = getUsage()
-  const next = { ...u, uses: u.uses + 1, files: u.files + files, bytesSaved: u.bytesSaved + Math.max(0, bytesSaved) }
-  setUsage(next)
-  return next
-}
-
-function shownThisVisit(): boolean {
+  const u = pick(read())
+  const next = { uses: u.uses + 1, files: u.files + files, bytesSaved: u.bytesSaved + Math.max(0, bytesSaved) }
   try {
-    return sessionStorage.getItem(SESSION_KEY) === '1'
+    localStorage.setItem(KEY, JSON.stringify(next))
   } catch {
-    return false
-  }
-}
-
-/** Pure decision, kept separate so it can be checked. */
-export function shouldAsk(u: Usage, now = Date.now(), shown = shownThisVisit()): boolean {
-  if (u.donated || shown || u.shows >= MAX_SHOWS) return false
-  if (u.uses < 3 && u.activeMs < 15 * 60_000) return false
-  if (u.lastShownAt && now - u.lastShownAt < 14 * DAY) return false
-  if (u.lastClickAt && now - u.lastClickAt < 60 * DAY) return false
-  return true
-}
-
-export function markAsked(): Usage {
-  const next = { ...getUsage(), shows: getUsage().shows + 1, lastShownAt: Date.now() }
-  setUsage(next)
-  try {
-    sessionStorage.setItem(SESSION_KEY, '1')
-  } catch {
-    // ignore
+    // Storage may be blocked. The app still works without the counter.
   }
   return next
 }
 
-/** Any Ko-fi click (card or footer) starts the 60-day silence. */
-export function markClicked(): Usage {
-  const next = { ...getUsage(), lastClickAt: Date.now() }
-  setUsage(next)
-  return next
-}
-
-/** "I've already donated": the card never shows again. */
-export function markDonated(): Usage {
-  const next = { ...getUsage(), donated: true }
-  setUsage(next)
-  return next
-}
-
-/** Counts active use: one tick every 5 seconds, only while the page is visible. Call once at app start. */
-export function startActiveTimer(): void {
-  setInterval(() => {
-    if (document.visibilityState === 'visible') setUsage({ ...getUsage(), activeMs: getUsage().activeMs + 5000 })
-  }, 5000)
+/**
+ * Before the shared Ko-fi parts, this app kept its tip record beside the save counter. Move it once into the shared
+ * record, so someone who has already donated, or was asked last week, is not asked again. Call once, before anything
+ * reads the shared record.
+ */
+export function migrateKofi(): void {
+  const old = read()
+  const mine = ['shows', 'lastShownAt', 'lastClickAt', 'donated', 'activeMs', 'askedAt', 'tipped', 'tippedUntil']
+  if (!mine.some((k) => k in old)) return
+  try {
+    if (localStorage.getItem(KOFI_KEY) === null) {
+      localStorage.setItem(KOFI_KEY, JSON.stringify({
+        ...emptyState(),
+        shows: num(old.shows),
+        lastShownAt: num(old.lastShownAt) || num(old.askedAt) || null,
+        lastClickAt: num(old.lastClickAt) || null,
+        donated: Boolean(old.donated ?? (old.tipped || old.tippedUntil)),
+        activeMs: num(old.activeMs),
+      }))
+    }
+    localStorage.setItem(KEY, JSON.stringify(pick(old)))
+  } catch {
+    // Storage may be blocked: nothing to move.
+  }
 }

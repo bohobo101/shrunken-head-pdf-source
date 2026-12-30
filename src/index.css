@@ -67,19 +67,17 @@ h2 { font-size: 1.5rem; margin: 0; letter-spacing: 0; }
 h3 { font-size: 1.25rem; margin: 0; overflow-wrap: anywhere; }
 
 /* Link underline (PLAYBOOK section 7): 1px background line under 0.2em padding, clear of descenders. */
-/* Ko-fi link: underline the words only (2px, 0.3em offset), so the ↗ arrow is not underlined. */
-a.kofi-link { text-decoration: none; }
-.kofi-label { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .3em; text-decoration-skip-ink: auto; }
 a { color: var(--primary); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .3em; text-decoration-skip-ink: auto; }
 a:hover { text-decoration-thickness: 3px; }
 /* Room between text and underline so it never touches letter tails (PLAYBOOK section 7) */
-button.link, .link-button, .tip-link, .support-link, .file-name-button { text-underline-offset: 0.3em; text-decoration-skip-ink: auto; }
+button.link, .link-button, .file-name-button { text-underline-offset: 0.3em; text-decoration-skip-ink: auto; }
 
 /* Buttons are at least 44px tall: the AAA target size. */
 button {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
+  text-align: left;
   gap: 0.5rem;
   font: inherit;
   min-height: 44px;
@@ -186,9 +184,9 @@ button.link {
 .footer { margin: 3rem calc(50% - 50vw) 0; padding: 1.5rem max(var(--kit-gutter), calc(50vw - 550px)) 2rem; background: var(--stripe); border-top: 6px solid var(--primary); color: #3a3a3a; font-size: 1rem; line-height: 1.4; }
 .footer p { margin: 0 0 0.5rem; }
 .footer a { color: #545454; }
-.footer a:not(.kofi-link) { background-image: none; padding-bottom: 0; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .3em; }
+.footer a { background-image: none; padding-bottom: 0; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .3em; }
 /* 44px tap area for footer links and the feedback summary (PLAYBOOK 5.1) */
-.footer a:not(.kofi-link) { display: inline-flex; align-items: center; min-height: 44px; }
+.footer a { display: inline-flex; align-items: center; min-height: 44px; }
 
 /* Respect the "reduce motion" setting in the operating system. */
 @media (prefers-reduced-motion: reduce) {
@@ -220,7 +218,6 @@ button.link {
 .grey-option .meta { margin: 0 0 0 calc(24px + 0.6rem); }
 .grey-option .error { margin-left: 0; }
 .apply-all .check { margin-right: 1rem; }
-
 
 /* The "Apply to all files" bar */
 /* One calm settings box: thin grey border, so aubergine only marks things you click. */
@@ -469,7 +466,6 @@ button.secondary.selected:hover:not(:disabled) { background: var(--primary-hover
 
 @media (max-width: 40rem) {
   .header { grid-template-columns: minmax(0, 1fr); }
-  .header .header-tip { justify-self: stretch; }
 }
 .level-text .saving, .level-text .no-saving { white-space: nowrap; }
 
@@ -480,13 +476,8 @@ button.secondary.selected:hover:not(:disabled) { background: var(--primary-hover
 .saved-note { position: sticky; bottom: 1rem; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin: 1rem 0; padding: 0.75rem; background: var(--bg); color: #0b3d0b; border: 2px solid #0b5d0b; border-radius: 12px; box-shadow: var(--shadow); }
 .saved-note .kit-done { flex: 1 1 20rem; }
 .saved-note p { margin: 0; font-weight: 600; }
-.tip-link { color: #0b3d0b; font-weight: 600; text-decoration: underline; text-underline-offset: 0.3em; }
 .saved-line { margin: 0; }
 .nowrap { white-space: nowrap; }
-.support-head { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; }
-.support-photo { width: 56px; height: 56px; border-radius: 12px; flex: none; }
-.support-text { flex: 1 1 16rem; }
-.support-ask button, .support-link { min-height: 44px; }
 
 .saved-tick { color: #0b5d0b; font-weight: 700; white-space: nowrap; }
 
@@ -641,12 +632,7 @@ img, svg, canvas { max-width: 100%; }
   .files-table thead .select-check input { position: absolute; left: 0; top: 0.625rem; margin: 0; }
 }
 
-/* Support message in Quick compress (usage.ts). Text 14pt+ and AAA contrast. */
-.support-ask { flex-basis: 100%; padding: 1rem 1.25rem; background: #f6eef3; border-left: 6px solid #970c64; border-radius: 8px; font-size: 1.0625rem; }
-.support-ask h4 { font-size: 1.25rem; margin: 0 0 0.5rem; color: #3d0427; }
-.support-ask p { margin: 0.5rem 0 0; }
-.support-link { color: #3d0427; font-weight: 700; text-decoration: underline; text-underline-offset: 0.3em; }
-.support-link:focus-visible, .link-button:focus-visible { outline: 3px solid #000; outline-offset: 3px; background: #ffe9a8; }
+.link-button:focus-visible { outline: 3px solid #000; outline-offset: 3px; background: #ffe9a8; }
 .link-button { background: none; border: 0; padding: 0; color: #3d0427; font: inherit; text-decoration: underline; cursor: pointer; }
 
 /* Overall progress for all files (shown while files are checked or compressed) */
@@ -688,36 +674,11 @@ img, svg, canvas { max-width: 100%; }
 h1, h2, h3, h4 { font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif; font-weight: 700; }
 h2, h3 { font-weight: 600; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.support-ask { display: block; }
-/* Ko-fi box stacks: text and photo, then the buttons under them, then the feedback line (PLAYBOOK section 7, 4-col layout removed). */
-.support-ask .support-actions { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; margin: 1rem 0 0; }
-.support-ask .support-actions > * { min-height: 44px; display: inline-flex; align-items: center; }
-.support-ask > p:last-child { margin-top: 1rem; }
-/* The cup icon is decoration: keep it out of the underline. */
-.support-link > span[aria-hidden="true"] { display: inline-block; text-decoration: none; }
-.support-photo { border-radius: 50%; object-fit: cover; flex: none; }
-
-/* Primary call to action in the support box: a filled button. "Not now" and "I've already tipped" stay links. */
-.support-ask .support-cta { background: var(--primary); color: #fff; border: 2px solid var(--primary); border-radius: 8px; padding: 1rem 1.75rem; text-align: left; justify-content: flex-start; text-decoration: none; font-weight: 700; }
-.support-ask .support-cta:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
-.support-ask .support-cta > span[aria-hidden="true"] { text-decoration: none; position: relative; top: -0.12em; margin-right: 0.35em; }
-.support-ask .link-button { color: #3d0427; text-decoration: underline; }
-.support-ask .support-cta > span[aria-hidden="true"] { font-size: 1.4em; line-height: 1; }
-.support-ask .support-cta { margin-bottom: 1.25rem; }
-.support-ask .support-grey { display: inline-flex; align-items: center; min-height: 44px; padding: 0.5rem 1rem; margin: 0.25rem 0.5rem 0.25rem 0; border: 2px solid var(--border); border-radius: 8px; background: #fff; color: var(--text); text-decoration: none; font-weight: 700; }
-.support-ask .support-grey:hover { background: var(--primary-tint); }
-
-/* Ko-fi card: stack the three actions in one column with equal widths, so the buttons line up. */
-.support-ask .support-actions { display: flex; flex-direction: column; align-items: stretch; gap: 0.5rem; }
-.support-ask .support-actions .support-grey { margin: 0; justify-content: flex-start; text-align: left; }
-
-/* Ko-fi card: on desktop, cap the width so it reads as a normal card, not a full-width panel. */
-@media (min-width: 600px) { .support-ask { max-width: 32rem; } }
 
 /* ---- Sign-in form (PLAYBOOK section 13: labels above fields, shown password, no greyed-out buttons) ---- */
 .sign-in { display: grid; gap: 0.6rem; width: 100%; max-width: 26rem; }
 .google-button {
-  display: inline-flex; align-items: center; justify-content: center; gap: 0.75rem;
+  display: inline-flex; align-items: center; justify-content: flex-start; text-align: left; gap: 0.75rem;
   min-height: 44px; padding: 0.5rem 1.25rem; border: 2px solid #767676; border-radius: 8px;
   background: #fff; color: #000; font: inherit; font-weight: 600; cursor: pointer;
 }
@@ -751,45 +712,20 @@ h2, h3 { font-weight: 600; }
 .sign-in-link .sign-in-form { padding-top: 0.5rem; }
 .sign-in-status { min-height: 1.5rem; margin: 0; color: #000; font-weight: 600; }
 
-/* Footer tip box: line and button together */
-/* Footer tip box (PLAYBOOK 5.10, as Mauritian Creole PR 141): aubergine wavy edges, hearts, photo, heading and line, then one outlined button centred in the box. Text left-aligned. */
-.footer-tip { position: relative; display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 40rem; margin: 1.5rem auto 0.5rem; padding: 28px 16px; text-align: left; }
-.footer-wave { position: absolute; left: 0; width: 100%; height: 14px; fill: var(--primary); pointer-events: none; }
-.footer-wave.top { top: 0; }
-.footer > .footer-tip > .footer-wave.top { display: none; }
-.footer-wave.bottom { bottom: 0; transform: scaleY(-1); }
-.footer-tip .footer-hearts { margin: 0; color: var(--primary); letter-spacing: .35em; font-size: .875rem; white-space: nowrap; }
-.footer-tip-body { display: flex; align-items: center; gap: 16px; width: 100%; }
-.footer-tip-body > div { display: flex; flex-direction: column; gap: 6px; }
-.footer-avatar { width: 64px; height: 64px; flex: 0 0 64px; border-radius: 9999px; object-fit: cover; border: 2px solid var(--primary); }
-.footer-tip-h { margin: 0; font-size: 1.0625rem; font-weight: 400; color: var(--primary-hover); }
-.footer-tip p { color: #000; margin: 0; font-size: 1rem; }
-.footer .footer-tip a.footer-tip-btn { display: inline-flex; align-items: center; justify-content: center; gap: .375rem; min-height: 44px; padding: 4px 16px; box-sizing: border-box; font-size: 1rem; border-radius: 8px; background: #fff; color: #000; border: 2px solid var(--primary); font-weight: 500; text-decoration: none; white-space: nowrap; }
-.footer .footer-tip a.footer-tip-btn:hover { background: var(--primary-tint); }
-@media (max-width: 480px) { .footer .footer-tip a.footer-tip-btn { width: 100%; white-space: normal; } }
-
-/* Header Ko-fi link: small, top right, in the header flow */
 .header { flex-wrap: wrap; }
-/* Header: logo and title on the first row, the tip pill centred on its own row beneath (no empty gap) */
+/* Header: logo beside the title, line and tip pill */
 .header { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; }
-.header-tip-row { display: flex; justify-content: flex-end; margin: 0 0 0.5rem; }
-.header-tip-row .header-tip { white-space: nowrap; border-color: #006179; display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; min-height: 44px; margin: 0.25rem 0 0; padding: 0.25rem 0.75rem; border: 2px solid var(--primary); border-radius: 999px; background: var(--bg); color: var(--primary); font-size: 1rem; text-decoration: none; text-align: center; box-sizing: border-box; }
-.header .header-tip:hover { text-decoration: underline; }
-.header-tip-full { display: none; }
-@media (min-width: 1100px) { .header-tip-full { display: inline; } }
-/* Footer tip box: always visible, never inside the "Show more" block */
 
 /* ---- PWA: 'A new version is ready' banner (PLAYBOOK section 9) ---- */
 .kit-update { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1rem; margin: 0 0 1.5rem; padding: 0.75rem 1rem; background: var(--primary-tint); border: 2px solid var(--primary); border-radius: 8px; }
 .kit-update p { margin: 0; font-weight: 700; }
-
 
 /* Feedback: visible hint under the label (PLAYBOOK section 6). */
 .feedback-hint { margin: 0 0 0.5rem; font-size: 1rem; color: var(--muted, #3b4c6e); }
 
 /* ---- Sign-in: matches the Cello, Mauritian and sports massage sign-ins (size, fields, eye toggle, buttons) ---- */
 .sign-in { gap: 1rem; }
-.sign-in .google-button { width: 100%; min-height: 48px; padding: 0.5rem 1rem; background: var(--primary); color: #fff; border: 2px solid var(--primary); border-radius: 8px; font-size: 1.05rem; font-weight: 700; line-height: 1.2; }
+.sign-in .google-button { width: auto; justify-self: start; justify-content: flex-start; text-align: left; min-height: 48px; padding: 0.5rem 1.25rem; background: var(--primary); color: #fff; border: 2px solid var(--primary); border-radius: 8px; font-size: 1.05rem; font-weight: 700; line-height: 1.2; }
 .sign-in .google-button:hover { background: #7a0a4f; border-color: #7a0a4f; }
 .sign-in .google-icon { width: 24px; height: 24px; flex: none; }
 .sign-in .sign-in-form { gap: 0.25rem; }
@@ -798,8 +734,8 @@ h2, h3 { font-weight: 600; }
 .field-hint { margin: 0 0 0.25rem; color: #1f1f1f; font-size: 1rem; }
 .password-row { display: flex; gap: 0.5rem; align-items: stretch; flex-wrap: wrap; }
 .password-row input { flex: 1 1 10rem; min-width: 0; }
-.eye-toggle { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 48px; padding: 0.5rem 0.75rem; font: inherit; font-size: 1rem; font-weight: 600; line-height: 1.2; color: var(--primary); background: #fff; border: 2px solid var(--primary); border-radius: 8px; cursor: pointer; }
-.eye-toggle svg { width: 24px; height: 24px; fill: currentColor; flex: none; }
+.eye-toggle { display: inline-flex; align-items: center; gap: 0.25rem; min-height: 44px; padding: 0.25rem 0.5rem; font: inherit; font-size: 1rem; font-weight: 600; line-height: 1.2; color: var(--primary); background: transparent; border: 0; border-radius: 8px; cursor: pointer; }
+.eye-toggle svg { width: 20px; height: 20px; fill: currentColor; flex: none; }
 .eye-toggle[aria-pressed='true'] { background: var(--primary-tint); }
 .sign-in .row-actions { gap: 0.75rem; align-items: center; }
 .sign-in .row-actions > .secondary, .sign-in .row-actions > .primary { flex: 0 0 auto; }
@@ -868,22 +804,8 @@ h2, h3 { font-weight: 600; }
 .files-table .level-cell strong, .files-table .level-cell .pending { grid-row: 2; grid-column: 2; }
 .files-table .level-cell .saving { grid-row: 3; grid-column: 2; }
 
-
 /* Intro under the slim bar: no large header (PLAYBOOK 5.13) */
 .header { background: none; padding: 0; margin-bottom: 1.5rem; }
-
-/* Ko-fi conversion (kit PLAYBOOK 5.10): card button stays filled, card smaller on phones, redirect page. */
-@media (max-width: 599px) {
-  .support-ask { padding: 0.75rem 1rem; }
-  .support-ask .support-head { flex-wrap: nowrap; gap: 0.75rem; }
-  .support-photo { width: 48px; height: 48px; }
-  .support-ask h4 { font-size: 1.125rem; margin: 0 0 0.25rem; }
-  .support-ask .support-text p { margin: 0; }
-  .support-ask .support-cta { padding: 0.5rem 1rem; margin-bottom: 0; }
-  .support-ask .support-cta > span[aria-hidden="true"] { font-size: 1.15em; }
-  .support-ask .support-actions { flex-direction: row; flex-wrap: wrap; align-items: center; }
-}
-.tip-redirect { max-width: 30rem; margin: 3rem auto; padding: 0 1rem; }
 
 /* Not found screen (kit PLAYBOOK section 5.15) */
 .not-found { max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
@@ -892,13 +814,8 @@ h2, h3 { font-weight: 600; }
 
 /* Standard footer (kit PLAYBOOK 5.15): left aligned, never centred */
 .footer { text-align:left; }
-.footer .footer-tip { background: transparent; }
 
 /* Wide screens: the tea button keeps its label on one line. */
-@media (min-width: 640px) { .footer .footer-tip a.footer-tip-btn { flex: none; } }
-
-/* Left aligned: the tip box spans the footer column and starts where the links do (PLAYBOOK 3.3). */
-.footer .footer-tip { max-width: none; justify-content: flex-start; }
 
 /* Show more / Show less chevron (suggestion, 30 Dec): points down, flips up when open. */
 .kit-readmore-chevron { display:inline-block; vertical-align:middle; margin-left:6px; transition: transform .2s; }
@@ -913,7 +830,38 @@ h2, h3 { font-weight: 600; }
 
 .footer-heading { margin: 0 0 .25rem; font-size: 1.0625rem; font-weight: 400; color: var(--primary-hover); }
 
-/* Ko-fi box sits ABOVE the footer card, never inside it (PLAYBOOK 5.10, 30 Dec 2026) */
-.footer-kofi { max-width: var(--kit-page-max, 1100px); margin: 24px auto 0; padding: 0 var(--kit-gutter, 16px); }
 .footer.footer-card { margin: 24px auto 0; max-width: var(--kit-page-max, 1100px); padding: 24px 16px 16px; border-top: 8px solid #3FB3C9; border-radius: 12px; background: #EFEFEF; color: #0E2A33; box-shadow: 0 2px 8px rgba(74, 40, 120, 0.12); }
 .footer.footer-card .kit-readmore-clamped::after { background: linear-gradient(to bottom, transparent, #EFEFEF); }
+
+/* ---- Compact sign-in (B3x, 30 Dec): tight 8px-grid gaps, fields side by side on wide screens, all text left-aligned ---- */
+.google-bar { flex-direction: column; align-items: stretch; gap: 0.5rem; padding: 1rem; }
+.sign-in { gap: 0.5rem; max-width: 26rem; }
+.sign-in .sign-in-or { text-align: left; margin: 0; }
+.sign-in .sign-in-form { gap: 0.5rem; }
+.sign-in .field { margin-bottom: 0; gap: 0.25rem; }
+.sign-in .field-hint { margin: 0; }
+.sign-in .row-actions { gap: 0.5rem; }
+.sign-in .row-actions > .link { padding: 0; min-height: 44px; display: inline-flex; align-items: center; }
+.sign-in-link { padding-top: 0; }
+.sign-in-link summary { min-height: 44px; }
+.sign-in-status { min-height: 0; }
+.sign-in-status:empty { margin-top: -0.5rem; }
+@media (min-width: 48rem) {
+  .sign-in { max-width: 48rem; }
+  .sign-in .eye-toggle { white-space: nowrap; flex: none; }
+  .sign-in .sign-in-form { grid-template-columns: 1fr 1fr; column-gap: 1rem; }
+  .sign-in .sign-in-form { align-items: start; }
+  .sign-in .password-row { flex-wrap: nowrap; }
+  .sign-in .row-actions > .link { flex: 0 0 auto; margin-left: 0.5rem; }
+  .sign-in .sign-in-form > .row-actions { grid-column: 1 / -1; }
+  .sign-in .sign-in-form > .error-summary { grid-column: 1 / -1; }
+}
+
+/* Shared Ko-fi pieces (src/kit-shared, kit PLAYBOOK 7.10): this app's colours. Doubled :root so they win over the shared defaults. */
+:root:root {
+  --kofi-ink: var(--text); --kofi-fill: var(--primary); --kofi-fill-hover: var(--primary-hover); --kofi-focus-ink: #000000;
+  --kofi-display: 'Source Serif 4', Georgia, serif; --kofi-max: var(--kit-page-max); --kofi-gutter: var(--kit-gutter);
+}
+/* The tip card inside the green "Saved" message */
+.tip-card { flex: 1 1 100%; box-sizing: border-box; padding: 1rem; background: #f6eef3; border-left: 6px solid var(--primary); border-radius: 8px; color: var(--text); }
+.tip-card p { font-weight: 400; }

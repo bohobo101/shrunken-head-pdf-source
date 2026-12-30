@@ -2,7 +2,7 @@
 
 > A free web app that makes PDFs smaller in your browser. You pick PDFs from your device or Google Drive, compare three compression levels side by side, and save the one you want. PDFs are compressed on your own device, and we never see your files.
 
-Shrunken Head PDF is made by After Dark Designs. You can compress PDFs without signing in. Signing in is only for using Google Drive or sending feedback.
+Shrunken Head PDF is made by After Dark Designs. You can compress PDFs without signing in. Sign in to your Google Drive to compress files stored in there, or to send feedback.
 
 ## Pages
 

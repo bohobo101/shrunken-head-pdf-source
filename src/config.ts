@@ -25,18 +25,3 @@ export const firebaseConfigured = Object.values(GOOGLE.firebase).every(Boolean)
 export const googleConfigured = firebaseConfigured && [GOOGLE.clientId, GOOGLE.pickerKey, GOOGLE.projectNumber].every(Boolean)
 // The only permission we ask Drive for: files the person picks, and files we create.
 export const DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.file'
-
-// The optional tip link. Opens in a new tab. The app is free to use.
-// Each spot adds its own ?ref= tag, so Ko-fi can show which spot brought the tip.
-export const KOFI_URL = 'https://ko-fi.com/afterdarkdesigns'
-export const TIP_SPOTS = ['card', 'footer', 'pill', 'support', 'menu'] as const
-export type TipSpot = (typeof TIP_SPOTS)[number]
-export const kofiUrl = (spot: TipSpot) => `${KOFI_URL}?ref=${spot}`
-// Every Ko-fi link goes through a tiny page in this app, /tip/<spot>, so Cloudflare counts each spot's clicks (kit PLAYBOOK 5.10).
-export const tipUrl = (spot: TipSpot) => `/tip/${spot}`
-export const tipSpotFromPath = (p: string): TipSpot | null => {
-  const m = /^\/tip\/([a-z]+)\/?$/.exec(p)
-  return m && (TIP_SPOTS as readonly string[]).includes(m[1]) ? (m[1] as TipSpot) : null
-}
-export const REDIRECT_DELAY_MS = 600
-export const TIP_URL = tipUrl('footer')
