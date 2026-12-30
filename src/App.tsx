@@ -205,7 +205,15 @@ export default function App() {
   useEffect(() => {
     if (openWith.ids.length) preloadDriveAccess()
   }, [openWith])
-  // The feedback panel links to #sign-in. Only then does someone who came from Drive see the sign-in form.
+  // The Feedback page is the address #feedback. It is only offered when feedback is set up.
+  const [feedbackHash, setFeedbackHash] = useState(() => window.location.hash === '#feedback')
+  useEffect(() => {
+    const check = () => { setFeedbackHash(window.location.hash === '#feedback'); window.scrollTo(0, 0) }
+    window.addEventListener('hashchange', check)
+    return () => window.removeEventListener('hashchange', check)
+  }, [])
+  const onFeedbackPage = feedbackHash && firebaseConfigured
+  // The feedback page links to #sign-in. Only then does someone who came from Drive see the sign-in form.
   const [wantsSignIn, setWantsSignIn] = useState(false)
   useEffect(() => {
     const check = () => { if (window.location.hash === '#sign-in') setWantsSignIn(true) }
@@ -504,6 +512,25 @@ export default function App() {
     />
   )
 
+  if (onFeedbackPage) {
+    return (
+      <>
+        <a className="skip-link" href="#main">
+          Skip to main content
+        </a>
+        <AppHeader appName={APP_NAME} logoSrc="/favicon.svg" menuItems={menuItems} tip={{ href: tipUrl('menu'), onClick: markClicked }} />
+        <div className="app">
+          <main id="main" tabIndex={-1}>
+            <p><a href="#">Back to {APP_NAME}</a></p>
+            <h1>Feedback</h1>
+            <FeedbackForm account={account} />
+          </main>
+          <Footer feedback={firebaseConfigured} />
+        </div>
+      </>
+    )
+  }
+
   return (
     <>
       <a className="skip-link" href="#main">
@@ -676,7 +703,6 @@ export default function App() {
 
       <ConfirmClear open={confirmClear} onCancel={() => setConfirmClear(false)} onConfirm={clearAll} />
 
-      {firebaseConfigured && <FeedbackForm account={account} />}
       <Footer feedback={firebaseConfigured} />
     </div>
     </>

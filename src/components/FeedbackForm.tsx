@@ -11,17 +11,9 @@ interface Props {
   account: Account | null | undefined
 }
 
-// A collapsible panel. Uses the browser's built-in <details>, so the keyboard and screen readers work without extra code.
-// Only signed-in people can send, to stop spam. Signed-out visitors are sent up to the sign-in section.
+// The body of the Feedback page (address #feedback). Only signed-in people can send, to stop spam. Signed-out visitors are sent up to the sign-in section.
 export function FeedbackForm({ account }: Props) {
   const id = useId()
-  const panel = useRef<HTMLDetailsElement>(null)
-  // The Menu and footer link to #feedback: open the panel when that is the address.
-  useEffect(() => {
-    const open = () => { if (location.hash === '#feedback' && panel.current) { panel.current.open = true; panel.current.scrollIntoView() } }
-    open(); window.addEventListener('hashchange', open)
-    return () => window.removeEventListener('hashchange', open)
-  }, [])
   const [kind, setKind] = useState<'fix' | 'nice'>('fix')
   const [message, setMessage] = useState('')
   const [images, setImages] = useState<File[]>([])
@@ -94,8 +86,7 @@ export function FeedbackForm({ account }: Props) {
   const left = MAX_CHARS - message.length
 
   return (
-    <details className="feedback" id="feedback" ref={panel}>
-      <summary><span>Feedback</span></summary>
+    <div className="feedback">
       {!online ? (
         <div className="feedback-body" role="status">
           <h3>{STANDARD.offline.title}</h3>
@@ -193,6 +184,6 @@ export function FeedbackForm({ account }: Props) {
           <button type="submit" className="primary big" aria-disabled={busy || undefined}>Send</button>
         </form>
       )}
-    </details>
+    </div>
   )
 }
